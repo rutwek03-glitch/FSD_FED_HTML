@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KL University | Smart Campus Dashboard</title>
+  <style>
+    /* =========================================================
+       1. Reusable CSS Design Tokens (Light Theme Default)
+       ========================================================= */
+    :root {
+      --primary-color: #a6192e;
+      --primary-hover: #831223;
+      --accent-color: #0284c7;
+      --urgent-color: #dc2626;
+      --urgent-bg: #fef2f2;
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --nav-bg: #ffffff;
+      --text-color: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 24px rgba(15, 23, 42, 0.12);
+      --space-sm: 0.75rem;
+      --space-md: 1.25rem;
+      --space-lg: 2rem;
+      --radius-md: 0.75rem;
+      --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* =========================================================
+       2. Dark Mode Token Overrides via data-theme="dark"
+       ========================================================= */
+    [data-theme="dark"] {
+      --primary-color: #f43f5e;
+      --primary-hover: #fb7185;
+      --accent-color: #38bdf8;
+      --urgent-color: #f87171;
+      --urgent-bg: rgba(220, 38, 38, 0.16);
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --nav-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--theme-transition);
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+    }
+
+    /* =========================================================
+       3. Header, Navigation & Theme Toggle Button
+       ========================================================= */
+    .site-header {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: var(--theme-transition);
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 800;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+
+    .brand-badge {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.4rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary-color);
+      background-color: var(--border-color);
+    }
+
+    .theme-toggle {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: 1px solid transparent;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       4. Dashboard Section & GPU Entrance Keyframes
+       ========================================================= */
+    .dashboard-intro {
+      padding-block: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .dashboard-intro h1 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .dashboard-intro p {
+      color: var(--text-muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: var(--space-md);
+      padding-bottom: 3rem;
+    }
+
+    /* Container Query Host */
+    .card-container {
+      container-type: inline-size;
+      container-name: campus-card;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dashboard-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      height: 100%;
+      /* GPU-composited entrance animation */
+      opacity: 0;
+      animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: var(--theme-transition), transform 0.25s ease;
+    }
+
+    .card-container:nth-child(1) .dashboard-card { animation-delay: 0.05s; }
+    .card-container:nth-child(2) .dashboard-card { animation-delay: 0.14s; }
+    .card-container:nth-child(3) .dashboard-card { animation-delay: 0.23s; }
+    .card-container:nth-child(4) .dashboard-card { animation-delay: 0.32s; }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =========================================================
+       5. Modern :has() Relational Selectors
+       ========================================================= */
+    /* Highlight cards that contain an urgent notice badge */
+    .dashboard-card:has(.badge-urgent) {
+      border-left: 5px solid var(--urgent-color);
+      background-color: color-mix(in srgb, var(--card-bg) 92%, var(--urgent-color) 8%);
+    }
+
+    /* Highlight cards when pinned/bookmarked by the student */
+    .dashboard-card:has(.pin-checkbox:checked) {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 35%, transparent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-color);
+    }
+
+    .badge-urgent {
+      background-color: var(--urgent-bg);
+      color: var(--urgent-color);
+      border: 1px solid var(--urgent-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .card-body h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .item-list {
+      margin-top: 0.65rem;
+      padding-left: 1.15rem;
+      color: var(--text-color);
+      font-size: 0.9rem;
+    }
+
+    .item-list li + li {
+      margin-top: 0.3rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    .pin-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn-action {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.45rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       6. Container Query Adaptation (@container)
+       ========================================================= */
+    @container campus-card (min-width: 500px) {
+      .dashboard-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 1.25rem;
+      }
+      .card-top, .card-body {
+        grid-column: 1 / 2;
+      }
+      .card-footer {
+        grid-column: 2 / 3;
+        grid-row: 1 / 3;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        height: 100%;
+        border-top: none;
+        border-left: 1px solid var(--border-color);
+        padding-top: 0;
+        padding-left: 1rem;
+      }
+    }
+
+    /* =========================================================
+       7. Accessibility: Reduced Motion Preference
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .dashboard-card {
+        opacity: 1;
+        transform: none;
+      }
+      .dashboard-card:hover,
+      .theme-toggle:hover {
+        transform: none;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with University Branding, Navigation & Theme Toggle -->
+  <header class="site-header" id="home">
+    <nav class="navbar container" aria-label="Campus Dashboard Navigation">
+      <a href="#home" class="brand">
+        <span class="brand-badge">KLU</span>
+        <span>Smart Campus Dashboard</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#clubs">Clubs</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+
+      <button type="button" id="themeToggleBtn" class="theme-toggle" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="dashboard-intro">
+      <div>
+        <h1>Student Academic &amp; Campus Hub</h1>
+        <p>Live campus announcements, club activities, events, and essential student services.</p>
+      </div>
+    </section>
+
+    <!-- Four Functional Information Cards -->
+    <section class="dashboard-grid" aria-label="Campus Information Modules">
+      <!-- Card 1: Campus Events -->
+      <div class="card-container" id="events">
+        <article class="dashboard-card">
+          <div class="card-top">
+            <span class="card-category">Academic &amp; Tech</span>
+          </div>
+          <div class="card-body">
+            <h2>Campus Events</h2>
+            <p>Upcoming hackathons, guest lectures, and cultural showcases across campus blocks.</p>
+            <ul class="item-list">
+              <li><strong>AI &amp; Full-Stack Summit:</strong> Dec 5, Peacock Hall</li>
+              <li><strong>Winter CodeSprint 2026:</strong> Dec 10, R&amp;D Block</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <label class="pin-label">
+              <input type="checkbox" class="pin-checkbox" /> Pin Card
+            </label>
+            <button type="button" class="btn-action">Register Now</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2: Student Clubs -->
+      <div class="card-container" id="clubs">
+        <article class="dashboard-card">
+          <div class="card-top">
+            <span class="card-category">Communities</span>
+          </div>
+          <div class="card-body">
+            <h2>Student Clubs</h2>
+            <p>Collaborate with student-led technical societies, cybersecurity chapters, and innovation labs.</p>
+            <ul class="item-list">
+              <li><strong>CYBER//QUEST Security Club:</strong> Threat-Intel Briefing</li>
+              <li><strong>Robotics &amp; IoT Guild:</strong> ESP32 Hardware Sprint</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <label class="pin-label">
+              <input type="checkbox" class="pin-checkbox" /> Pin Card
+            </label>
+            <button type="button" class="btn-action">Explore Clubs</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3: Announcements (Styled automatically via :has(.badge-urgent)) -->
+      <div class="card-container" id="announcements">
+        <article class="dashboard-card">
+          <div class="card-top">
+            <span class="card-category">Official Notice</span>
+            <span class="badge-urgent">Urgent Notice</span>
+          </div>
+          <div class="card-body">
+            <h2>Announcements</h2>
+            <p>Critical examination schedules, lab submission deadlines, and administrative circulars.</p>
+            <ul class="item-list">
+              <li><strong>Lab Experiment 4 Deadline:</strong> Dec 4, 11:59 PM</li>
+              <li><strong>Even Semester Course Registration:</strong> Portal Open</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <label class="pin-label">
+              <input type="checkbox" class="pin-checkbox" checked /> Pin Card
+            </label>
+            <button type="button" class="btn-action">Read Circulars</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 4: Campus Services -->
+      <div class="card-container" id="services">
+        <article class="dashboard-card">
+          <div class="card-top">
+            <span class="card-category">Utilities</span>
+          </div>
+          <div class="card-body">
+            <h2>Campus Services</h2>
+            <p>Quick access to digital library resources, campus shuttle tracking, and IT helpdesk.</p>
+            <ul class="item-list">
+              <li><strong>Central Digital Library:</strong> Open 8:00 AM – 10:00 PM</li>
+              <li><strong>Campus Shuttle &amp; Health Center:</strong> 24/7 Active</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <label class="pin-label">
+              <input type="checkbox" class="pin-checkbox" /> Pin Card
+            </label>
+            <button type="button" class="btn-action">Open Portal</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 KL University Smart Campus Dashboard • Powered by CSS Custom Properties, <code>:has()</code>, &amp; Container Queries.</p>
+  </footer>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    // Load saved theme preference or system dark mode preference
+    const savedTheme = localStorage.getItem("campus-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      toggleBtn.setAttribute("aria-pressed", String(isDark));
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeText.textContent = isDark ? "Light Mode" : "Dark Mode";
+      localStorage.setItem("campus-theme", theme);
+    }
+
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
