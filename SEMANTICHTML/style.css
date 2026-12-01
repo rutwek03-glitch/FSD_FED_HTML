@@ -1,0 +1,65 @@
+/* group of webpage */
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+header{
+    background-color: rgb(255, 25, 0);
+    text-align:center;
+    padding: 10px;
+}
+
+header h1{
+    margin: 0;
+    font-size: 24px;
+}
+
+/*Navigation */
+nav {
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 12px;
+}
+nav a{
+    margin: 0;
+    background-color:aliceblue;
+    text-decoration: underline;
+    font-size: 12px;    
+
+}
+
+/* Main Content */
+main {
+    padding: 12px;
+}
+/* About College Section */
+section{
+    background-color: antiquewhite;
+    padding: 12px;
+    margin-bottom: 5px;
+}
+
+/* Latest news article */
+
+article{
+    background-color:antiquewhite;
+    padding: 12px;
+    margin-bottom: 5px;
+}
+
+/*upcoming events */
+aside{
+    background-color:antiquewhite;
+    padding: 12px;
+    margin-bottom: 5px;
+}
+/*footer */
+footer{
+    background-color: brown;
+    padding: 12px;
+    text-align: center;
+
+}
